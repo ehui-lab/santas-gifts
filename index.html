@@ -36,6 +36,45 @@ h1{padding-top:10vh}#santa{bottom:37%;height:39%;width:80vw}
 #toys{flex-wrap:wrap;bottom:2%;width:95%}.gift{width:32%;height:min(17vh,32vw);top:0!important}
 #again{bottom:38%}.lights{height:9%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}b{display:none}}
+#songs,#talk,#sound{position:absolute;z-index:4;top:2vh;width:clamp(46px,7vh,64px);height:clamp(46px,7vh,64px);background:#123371;border:2px solid #b5eaff;color:white;border-radius:50%;font:bold clamp(22px,4vh,32px) sans-serif;box-shadow:0 3px #0a2355}
+#songs{left:2vw}#talk{left:calc(2vw + clamp(54px,8vh,75px));font-size:clamp(15px,2.6vh,22px);width:auto;padding:0 .7em;border-radius:30px;background:#b91639}
+#sound{right:2vw}
+dialog{width:min(92vw,420px);border:4px solid #c5edff;padding:18px;border-radius:26px;color:#123371;text-align:center;font-size:17px;max-height:92dvh}
+dialog::backdrop{background:#061f49ae}
+dialog h2{margin:8px 0 16px}
+dialog button,.pill{font-family:inherit;font-size:17px;font-weight:bold;color:#133368;background:#ffde63;border-radius:24px;padding:12px 16px;min-height:46px}
+dialog button{display:block;width:100%;margin:10px 0}
+dialog button:last-child{background:#e2f2ff}
+dialog small{display:block;font-weight:400;margin-top:4px}
+#player{position:absolute;top:25%;left:50%;transform:translateX(-50%);width:min(94vw,79vh);height:max(200px,44%);z-index:2;background:#102952;border-radius:16px;overflow:hidden}
+#player iframe{border:0;width:100%;height:100%}
+#videoLink{position:absolute;top:20%;left:50%;transform:translateX(-50%);color:white;background:#123371;padding:5px 12px;border-radius:18px}
+.video #stars,.video #santa,.chat #stars,.chat h1,.chat #toys,.chat #again{display:none}
+.video #again{bottom:2%;z-index:3}
+#chatPanel{position:absolute;inset:0;pointer-events:none}
+#chatPanel>*{pointer-events:auto}
+.chat #santa{height:35%;bottom:31%;width:73vw}
+#say{position:absolute;top:max(10%,64px);left:50%;transform:translateX(-50%);background:white;color:#15376a;width:min(92%,590px);padding:14px 18px;font:bold clamp(17px,2.9vh,26px) "Trebuchet MS",sans-serif;border-radius:24px;max-height:22%;overflow:auto;box-shadow:0 5px #9ccde6}
+#responses{position:absolute;bottom:1%;width:min(100%,640px);left:50%;transform:translateX(-50%);height:30%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1vh;background:#e2f6ffed;border-radius:28px;color:#123371;overflow:auto}
+#choices{display:flex;gap:3vw}
+#choices button{background:white;font-size:clamp(28px,6vh,56px);border-radius:22%;box-shadow:0 4px #9acbe6;width:clamp(54px,11vh,92px);height:clamp(50px,10vh,82px)}
+#status{font-size:16px;font-weight:bold}
+#mic{background:#b8143b;color:white}
+#mic.recording{background:#05745b}
+#question{padding:12px;border-radius:15px;border:2px solid #72abdf;width:100%;font:18px sans-serif;user-select:text}
+#reply{white-space:pre-wrap;overflow-wrap:anywhere}
+.speaking #mouth{transform-origin:178px 172px;animation:speak .34s infinite alternate}
+@keyframes speak{to{transform:scaleY(.35)}}
+@media(max-aspect-ratio:4/5){
+ #player{top:22%;height:36%}#videoLink{top:17%}.video h1{visibility:hidden}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .chat #santa{left:23%;bottom:4%;height:75%;width:40%}
+ #say,#responses{left:72%;width:52%}#say{top:3%;max-height:34%;width:40%;left:66%}
+ #responses{height:57%}
+ .video h1{visibility:hidden}#player{top:10%;width:55vw;height:55%}#videoLink{top:32%;left:11%;width:20%;font-size:14px}
+}
+@media(max-width:600px) and (min-aspect-ratio:4/5){h1{font-size:6vw;padding-top:12vh}}
 </style></head><body><main>
 <svg class="scene" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs>
@@ -84,7 +123,7 @@ h1{padding-top:10vh}#santa{bottom:37%;height:39%;width:80vw}
 <circle cx="78" cy="142" r="23" fill="#ffad86"/><circle cx="278" cy="142" r="23" fill="#ffad86"/>
 <rect x="81" y="68" width="194" height="130" rx="64" fill="#ffc39a"/>
 <g fill="#ff8980"><ellipse cx="111" cy="151" rx="19" ry="13"/><ellipse cx="245" cy="151" rx="19" ry="13"/></g>
-<g fill="#382137"><ellipse cx="136" cy="134" rx="9" ry="12"/><ellipse cx="220" cy="134" rx="9" ry="12"/><path d="M147 172Q178 237 209 172Z"/></g>
+<g fill="#382137"><ellipse cx="136" cy="134" rx="9" ry="12"/><ellipse cx="220" cy="134" rx="9" ry="12"/><g id="mouth"><path d="M147 172Q178 237 209 172Z"/></g></g>
 <path fill="#ff6264" d="M161 192Q178 178 195 192Q178 211 161 192"/>
 <path stroke="white" stroke-width="10" stroke-linecap="round" fill="none" d="M121 116q11-11 24-6M211 110q14-5 24 6"/>
 <g fill="white"><circle cx="139" cy="130" r="3"/><circle cx="223" cy="130" r="3"/><path d="M178 156C140 135 132 177 100 164Q125 210 178 174Q231 210 256 164C224 177 216 135 178 156"/></g>
@@ -94,6 +133,16 @@ h1{padding-top:10vh}#santa{bottom:37%;height:39%;width:80vw}
 <path fill="url(#snow)" d="M72 69Q164 43 279 70C303 74 298 120 271 112Q179 86 80 112C51 120 45 77 72 69"/>
 <circle cx="35" cy="113" r="29" fill="url(#snow)"/>
 </g></svg></button>
+<button id="songs" aria-label="Choose a song" title="Choose a song">♫</button>
+
+<dialog id="songMenu">
+<h2>Christmas songs</h2>
+<button id="coat">🎅 He Has a Red Red Coat<small>Children Love to Sing · YouTube may show ads</small></button>
+<button id="wish">🎄 We Wish You a Merry Christmas<small>Music box</small></button>
+<button onclick="this.parentNode.close()">Close</button>
+</dialog>
+<div id="player" hidden></div>
+<a id="videoLink" hidden href="https://www.youtube.com/watch?v=NrgAXZilvTM" target="_blank" rel="noopener">Watch on YouTube</a>
 <div id="toys"></div>
 <button id="again" hidden>↻ Play again</button>
 </main>
@@ -134,7 +183,7 @@ const tune=[
 ]
 let timer,bus,nextNote,step
 function music(){
- if(timer!==undefined)return
+ if(timer!==undefined||video||talking)return
  bus=ctx.createGain()
  bus.connect(ctx.destination)
  nextNote=ctx.currentTime+.32
@@ -170,7 +219,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(sound&&ctx)music()
 })
 function play(notes){
- if(!sound||!window.AudioContext)return
+ if(talking||video||!sound||!window.AudioContext)return
  ctx??=new AudioContext()
  ctx.resume()
  music()
@@ -186,7 +235,7 @@ function speaker(){
  $('#sound').ariaLabel=sound?'Mute sound':'Turn sound on'
 }
 speaker()
-$('#sound').onclick=()=>{sound=!sound;speaker();if(sound)play([659]);else pauseAudio()}
+
 function cheer(el,n){
  let a=el.getBoundingClientRect()
  for(let i=0;i<n;i++){
@@ -196,6 +245,7 @@ function cheer(el,n){
  }
 }
 $('#santa').onclick=()=>{
+ 
  play([330,392,523]);cheer($('#santa'),10)
  $('#hand').animate([{transform:'rotate(-10deg)'},{transform:'rotate(22deg)'},{transform:'rotate(-10deg)'}],{duration:380,iterations:3})
 }
@@ -226,6 +276,37 @@ function reset(){
 }
 $('#again').onclick=()=>{play([659,523]);reset()}
 reset()
+let talking=false,video=false
+const main=$("main")
+function closeVideo(){
+ video=false
+ main.classList.remove('video')
+ $('#player').replaceChildren()
+ $('#player').hidden=$('#videoLink').hidden=true
+}
+$('#songs').onclick=()=>{$('#songMenu').showModal()}
+$('#wish').onclick=()=>{
+ $('#songMenu').close();closeVideo();sound=true;speaker();play([])
+}
+$('#coat').onclick=()=>{
+ $('#songMenu').close();pauseAudio();video=true;main.classList.add('video')
+ $('#player').hidden=$('#videoLink').hidden=false
+ const frame=document.createElement('iframe')
+ frame.title='He Has a Red Red Coat — Children Love to Sing'
+ frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture'
+ frame.referrerPolicy='strict-origin-when-cross-origin'
+ frame.src='https://www.youtube-nocookie.com/embed/NrgAXZilvTM?playsinline=1&autoplay=1&rel=0'
+ $('#player').replaceChildren(frame)
+ sound=true;speaker()
+}
+$('#sound').onclick=()=>{
+ if(video){closeVideo();sound=false;speaker();return}
+ sound=!sound;speaker()
+ if(!sound)pauseAudio()
+ 
+ else play([659])
+}
 </script></body></html>
+
 
 
