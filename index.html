@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Santa’s Gifts</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#133264;font-family:"Arial Rounded MT Bold","Trebuchet MS",sans-serif}
+main{position:relative;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(#11265b,#2664a0 47%,#95d5ed 76%,#def6ff 77%);text-align:center;isolation:isolate}
+svg{display:block;width:100%;height:100%;overflow:visible}
+.scene,.lights,.flakes{position:absolute;inset:0;pointer-events:none}
+.lights{height:16%;width:100%}
+h1{position:relative;margin:0;padding-top:6vh;font:normal min(9vh,11vw) "Arial Black",sans-serif;letter-spacing:-.015em;color:white;text-shadow:0 .075em #3971b5,0 .12em #102858}
+h1 span{color:#ffda52;-webkit-text-stroke-color:#ffda52}
+#stars{display:flex;gap:1vh;position:relative;justify-content:center;margin:1.8vh auto 0;width:fit-content;background:#112b60aa;border-radius:5vh;padding:.8vh 1.6vh;box-shadow:inset 0 2px 3px #0b235b}
+#stars svg{width:min(4vh,7vw);height:min(4vh,7vw);color:#5679a9}
+#stars .on{color:#ffd647;filter:drop-shadow(0 0 6px #ffd647);animation:pop .45s}
+button{cursor:pointer;border:0;padding:0;background:none;touch-action:manipulation;border-radius:25%}
+button:focus-visible{outline:5px solid #ffb30b}
+#sound{position:absolute;top:3%;right:3%;width:clamp(48px,7vh,72px);aspect-ratio:1;border-radius:50%;background:#123371;border:2px solid #a4dfff;padding:10px}
+#santa{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);height:50%;width:min(60vh,90vw)}
+#hand{transform-origin:289px 240px;animation:wave 2.6s infinite}
+#toys{position:absolute;bottom:6%;width:min(94%,142vh);left:50%;transform:translateX(-50%);display:flex;justify-content:center}
+.gift{width:20%;height:min(23vh,20vw);position:relative;filter:drop-shadow(0 6px 0 #74adcf55)}
+.gift:nth-child(2),.gift:nth-child(4){top:2vh}.gift:nth-child(3){top:3vh}
+.gift svg{animation:bob 2.5s infinite ease-in-out;animation-delay:var(--delay);transform-origin:50% 90%}
+.gift:hover svg{scale:1.06}.gift.open svg{animation:pop .45s}
+#again{position:absolute;bottom:30%;left:50%;transform:translateX(-50%);border-radius:60px;background:#ffdc54;color:#642834;box-shadow:0 6px #e88128,0 12px 22px #15275555;font:bold clamp(20px,4vh,44px) "Trebuchet MS",sans-serif;padding:.4em 1em;border:4px solid white;white-space:nowrap}
+i,b{position:absolute;pointer-events:none;border-radius:50%;background:white;animation:fall linear infinite}
+b{animation:burst .85s ease-out forwards;width:12px;height:16px;border-radius:3px}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(340deg);opacity:0}}
+@keyframes fall{from{transform:translateY(-5vh)}to{transform:translate(4vw,105vh)}}
+@keyframes wave{0%,50%,100%{transform:rotate(0)}12%,36%{transform:rotate(16deg)}24%{transform:rotate(-6deg)}}
+@keyframes bob{0%,65%,100%{transform:none}80%{transform:translateY(-6%) rotate(-4deg)}90%{transform:rotate(3deg)}}
+@keyframes pop{0%{transform:scale(.2)}65%{transform:scale(1.16)}}
+@media(max-aspect-ratio:4/5){
+h1{padding-top:10vh}#santa{bottom:37%;height:39%;width:80vw}
+#toys{flex-wrap:wrap;bottom:2%;width:95%}.gift{width:32%;height:min(17vh,32vw);top:0!important}
+#again{bottom:38%}.lights{height:9%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}b{display:none}}
+</style></head><body><main>
+<svg class="scene" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="snow" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#bde8ff"/></linearGradient>
+<linearGradient id="red" x2=".2" y2="1"><stop stop-color="#ff5040"/><stop offset="1" stop-color="#c31137"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fffcb0" stop-opacity=".65"/><stop offset="1" stop-color="#ffdb73" stop-opacity="0"/></radialGradient>
+<g id="pine">
+<path fill="#174969" d="M-9 0v-42h18V0z"/><path fill="#0c5966" d="M0-250L-54-148h23L-76-80h30L-92-22Q0 4 92-22L46-80h30l-45-68h23z"/>
+<path fill="url(#snow)" d="M0-259Q-14-215-54-162Q-61-145-28-155Q-5-132 18-153Q64-139 54-162Q18-209 0-259M-37-133L-75-90Q-87-66-47-79Q-26-57 0-77Q25-54 45-79Q88-65 75-90L38-133Q24-114 9-123Q-16-103-37-133M-54-63L-93-25Q-99-5-61-15Q-38 4-11-13Q14 10 40-12Q105 1 92-25L54-63Q39-45 15-55Q-21-37-54-63"/>
+</g>
+<g id="house">
+<path fill="#81415a" d="M-85 0v-98L0-170l85 72V0z"/><path fill="#602d4a" d="M36-140v-47h28v70"/>
+<path stroke="#442e52" stroke-width="24" fill="none" d="M-104-88L0-175 104-88"/>
+<path stroke="white" stroke-linecap="round" stroke-width="24" fill="none" d="M-105-102L0-189 105-102M38-187h26"/>
+<circle cy="-111" r="21" fill="#ffd36b"/><path fill="#ffcd60" stroke="#522b47" stroke-width="6" d="M-70-75h44v48h-44zM26-75h44v48H26z"/>
+<path stroke="#863f36" stroke-width="5" d="M-48-75v48M48-75v48M-70-51h44M26-51h44"/>
+<circle cy="-68" r="120" fill="url(#glow)"/>
+</g></defs>
+<g id="sky"></g>
+<path fill="#5085b6" d="M0 345Q320 470 655 566Q980 550 1400 300V800H0"/>
+<g id="forest"></g>
+<path fill="#a2d4f6" d="M0 510Q275 450 765 620Q1230 430 1400 490V800H0"/>
+<use href="#house" transform="translate(339 566) scale(.9)"/><use href="#house" transform="translate(1090 540) scale(.67)"/>
+<use href="#pine" transform="translate(149 603) scale(1.52)"/><use href="#pine" transform="translate(22 602)"/><use href="#pine" transform="translate(454 576) scale(.66)"/>
+<use href="#pine" transform="translate(1240 592) scale(1.5)"/><use href="#pine" transform="translate(1370 604) scale(1.06)"/><use href="#pine" transform="translate(982 568) scale(.88)"/>
+<path fill="url(#snow)" d="M0 590Q330 485 690 590Q1070 482 1400 580V800H0"/>
+<path fill="url(#snow)" d="M0 632Q590 519 1400 633V800H0"/>
+</svg>
+<div class="flakes"></div>
+<svg class="lights" viewBox="0 0 1400 130" preserveAspectRatio="none" aria-hidden="true"></svg>
+<h1>Santa’s <span>Gifts</span></h1>
+<div id="stars" role="status"></div>
+<button id="sound" aria-label="Mute sound"></button>
+<button id="santa" aria-label="Santa waves">
+<svg viewBox="0 0 360 340" aria-hidden="true">
+<ellipse cx="180" cy="324" rx="150" ry="12" fill="#659fc6" opacity=".3"/>
+<g id="body">
+<path fill="url(#red)" d="M125 190Q32 203 32 289L82 298L116 250M220 193Q280 204 288 218L314 193L349 232Q318 305 248 275"/>
+<circle cx="54" cy="285" r="31" fill="#137260"/><rect x="22" y="251" width="64" height="26" rx="13" fill="url(#snow)" transform="rotate(15 54 264)"/>
+<g id="hand"><path fill="#0d806b" d="M297 221Q261 180 279 174Q288 170 296 186Q290 134 324 142Q365 150 338 225Z"/><path stroke="#64cdb0" stroke-width="6" stroke-linecap="round" d="M310 160q4-8 13-6"/><rect x="282" y="207" width="68" height="30" rx="14" fill="url(#snow)" transform="rotate(17 316 222)"/></g>
+<path fill="url(#red)" d="M78 312Q67 189 178 187Q290 188 280 312Z"/>
+<path stroke="#342c46" stroke-width="26" d="M79 273Q180 289 279 273"/>
+<rect x="153" y="264" width="52" height="34" rx="6" fill="#ffca31"/><rect x="163" y="273" width="32" height="16" rx="3" fill="#493246"/>
+<rect x="72" y="298" width="215" height="29" rx="14" fill="url(#snow)"/>
+<path fill="url(#snow)" d="M78 105Q38 118 60 160Q38 195 79 203Q75 234 115 233Q139 270 180 253Q216 268 244 233Q284 229 279 200Q318 184 297 153Q311 108 266 102Z"/>
+<circle cx="78" cy="142" r="23" fill="#ffad86"/><circle cx="278" cy="142" r="23" fill="#ffad86"/>
+<rect x="81" y="68" width="194" height="130" rx="64" fill="#ffc39a"/>
+<g fill="#ff8980"><ellipse cx="111" cy="151" rx="19" ry="13"/><ellipse cx="245" cy="151" rx="19" ry="13"/></g>
+<g fill="#382137"><ellipse cx="136" cy="134" rx="9" ry="12"/><ellipse cx="220" cy="134" rx="9" ry="12"/><path d="M147 172Q178 237 209 172Z"/></g>
+<path fill="#ff6264" d="M161 192Q178 178 195 192Q178 211 161 192"/>
+<path stroke="white" stroke-width="10" stroke-linecap="round" fill="none" d="M121 116q11-11 24-6M211 110q14-5 24 6"/>
+<g fill="white"><circle cx="139" cy="130" r="3"/><circle cx="223" cy="130" r="3"/><path d="M178 156C140 135 132 177 100 164Q125 210 178 174Q231 210 256 164C224 177 216 135 178 156"/></g>
+<ellipse cx="178" cy="154" rx="23" ry="16" fill="#ff8067"/><ellipse cx="171" cy="148" rx="8" ry="4" fill="#ffbd9b"/>
+<path fill="url(#red)" d="M70 88Q62 7 162 6Q259-1 278 91L103 81Q59 65 45 119L21 105Q29 41 90 27"/>
+<path stroke="#ff7461" stroke-width="9" stroke-linecap="round" fill="none" d="M126 28q27-14 60-6"/>
+<path fill="url(#snow)" d="M72 69Q164 43 279 70C303 74 298 120 271 112Q179 86 80 112C51 120 45 77 72 69"/>
+<circle cx="35" cy="113" r="29" fill="url(#snow)"/>
+</g></svg></button>
+<div id="toys"></div>
+<button id="again" hidden>↻ Play again</button>
+</main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s),rand=Math.random,repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+$('#sky').innerHTML=repeat(85,i=>'<path fill="white" opacity="'+(.35+rand()*.65)+'" transform="translate('+rand()*1400+' '+rand()*520+') scale('+(.2+rand())+')" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8"/>')
+$('#forest').innerHTML=repeat(36,i=>'<use href="#pine" opacity=".48" transform="translate('+40*i+' 520) scale('+(.35+rand()*.58)+')"/>' )
+$('.flakes').innerHTML=repeat(65,()=>'<i style="left:'+rand()*100+'%;width:'+(2+rand()*5)+'px;aspect-ratio:1;animation-duration:'+(7+rand()*15)+'s;animation-delay:-'+rand()*25+'s"></i>')
+$('.lights').innerHTML=repeat(2,k=>'<g transform="'+(k?'translate(1400 0) scale(-1 1)':'')+'"><path d="M0 45Q210 142 525-26" stroke="#092646" stroke-width="6" fill="none"/>'+repeat(9,i=>{
+let t=(i+.35)/9,x=420*t+105*t*t,y=45+194*t-265*t*t,c=['#ff6069','#ffd748','#4be7c3','#ffac41'][i%4]
+return '<g transform="translate('+x+' '+y+') rotate('+(t*60-25)+')"><circle cy="19" r="35" fill="url(#glow)"/><rect x="-7" y="-3" width="14" height="14" rx="3" fill="#123751"/><ellipse cy="19" rx="10" ry="14" fill="'+c+'"/><ellipse cx="-3" cy="15" rx="3" ry="5" fill="white" opacity=".8"/></g>'})+'</g>')
+const colors=[['#fa3852','#ffdf50'],['#00b699','#fff1b6'],['#ffb227','#ed3056'],['#9658ef','#ffda52'],['#1ba8eb','#fff1ce']]
+function box([c,r]){
+return `<svg viewBox="0 0 180 180">
+<ellipse cx="90" cy="164" rx="81" ry="10" fill="#74b2d8" opacity=".5"/>
+<path stroke="${r}" stroke-width="15" fill="none" d="M90 57C-13 37 66-32 90 57C114-32 193 37 90 57Z"/>
+<rect x="24" y="67" width="132" height="97" rx="12" fill="${c}"/>
+${repeat(12,i=>'<circle fill="white" opacity=".27" r="5" cx="'+(40+i%4*33)+'" cy="'+(97+Math.floor(i/4)*25)+'"/>')}
+<rect x="76" y="70" width="28" height="94" fill="${r}"/>
+<path fill="#350f53" opacity=".18" d="M24 76H156V89H24ZM24 149Q24 157 37 157H143Q156 157 156 149V154Q156 164 144 164H36Q24 164 24 154Z"/>
+<rect x="16" y="49" width="148" height="33" rx="9" fill="${c}"/>
+<rect x="74" y="49" width="32" height="33" fill="${r}"/>
+<rect x="19" y="51" width="142" height="6" rx="3" fill="white" opacity=".32"/>
+<rect x="74" y="32" width="32" height="22" rx="10" fill="${r}"/></svg>`
+}
+let sound=true,ctx,count=0
+// We Wish You a Merry Christmas, in C major. Each step is an eighth note.
+const tune=[
+ [67,2],[72,2],[72,1],[74,1],[72,1],[71,1],
+ [69,2],[69,2],[69,2],[74,2],[74,1],[76,1],[74,1],[72,1],
+ [71,2],[67,2],[67,2],[76,2],[76,1],[77,1],[76,1],[74,1],
+ [72,2],[69,2],[67,1],[67,1],[69,2],[74,2],[71,2],[72,4],
+ [67,2],[72,2],[72,2],[72,2],[71,4],[71,2],
+ [72,2],[71,2],[69,2],[67,4],[74,2],
+ [76,2],[74,2],[72,2],[79,2],[67,2],[67,1],[67,1],
+ [69,2],[74,2],[71,2],[72,6],[0,6]
+]
+let timer,bus,nextNote,step
+function music(){
+ if(timer!==undefined)return
+ bus=ctx.createGain()
+ bus.connect(ctx.destination)
+ nextNote=ctx.currentTime+.32
+ step=0
+ function schedule(){
+  nextNote=Math.max(nextNote,ctx.currentTime)
+  while(nextNote<ctx.currentTime+.45){
+   const [key,length]=tune[step],duration=length*.245
+   if(key)for(const [ratio,volume] of [[1,.055],[2,.011]]){
+    const bell=ctx.createOscillator(),env=ctx.createGain()
+    bell.frequency.value=440*2**((key-69)/12)*ratio
+    env.gain.setValueAtTime(0,nextNote)
+    env.gain.linearRampToValueAtTime(volume,nextNote+.025)
+    env.gain.exponentialRampToValueAtTime(.0001,nextNote+duration+.45)
+    bell.connect(env).connect(bus)
+    bell.start(nextNote);bell.stop(nextNote+duration+.46)
+   }
+   nextNote+=duration
+   step=(step+1)%tune.length
+  }
+ }
+ schedule()
+ timer=setInterval(schedule,120)
+}
+function pauseAudio(){
+ clearInterval(timer)
+ timer=undefined
+ bus?.disconnect()
+ bus=null
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)pauseAudio()
+ else if(sound&&ctx)music()
+})
+function play(notes){
+ if(!sound||!window.AudioContext)return
+ ctx??=new AudioContext()
+ ctx.resume()
+ music()
+ notes.forEach((f,i)=>{
+ let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.15
+ o.frequency.value=f
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.1,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.62)
+ o.connect(g).connect(bus);o.start(t);o.stop(t+.65)
+ })
+}
+function speaker(){
+ $('#sound').innerHTML='<svg viewBox="0 0 32 32"><path fill="white" d="M2 11H9L17 4V28L9 21H2Z"/><path stroke="white" stroke-width="3" stroke-linecap="round" fill="none" d="'+(sound?'M22 11q5 5 0 10M26 6q10 10 0 20':'M21 12l9 9m0-9l-9 9')+'"/></svg>'
+ $('#sound').ariaLabel=sound?'Mute sound':'Turn sound on'
+}
+speaker()
+$('#sound').onclick=()=>{sound=!sound;speaker();if(sound)play([659]);else pauseAudio()}
+function cheer(el,n){
+ let a=el.getBoundingClientRect()
+ for(let i=0;i<n;i++){
+ let p=document.createElement('b')
+ p.style.cssText='left:'+(a.left+a.width/2)+'px;top:'+(a.top+a.height*.42)+'px;background:'+colors[i%5][0]+';--x:'+(rand()-.5)*(n>20?85:28)+'vw;--y:'+(-rand()*40)+'vh'
+ $('main').append(p);setTimeout(()=>p.remove(),900)
+ }
+}
+$('#santa').onclick=()=>{
+ play([330,392,523]);cheer($('#santa'),10)
+ $('#hand').animate([{transform:'rotate(-10deg)'},{transform:'rotate(22deg)'},{transform:'rotate(-10deg)'}],{duration:380,iterations:3})
+}
+function reset(){
+ count=0
+ $('#again').hidden=true
+ $('#stars').innerHTML='<svg viewBox="0 0 40 40"><path fill="currentColor" stroke="#ffe8ad" stroke-width="2" stroke-linejoin="round" d="M20 2L26 14 39 16 29 25 32 38 20 31 8 38 11 25 1 16 14 14Z"/></svg>'.repeat(5)
+ $('#stars').ariaLabel='0 of 5 gifts opened'
+ const pool=['🧸 bear','🚂 train','⚽ ball','🚀 rocket','🦆 duck','🚗 car','🦖 dinosaur','🦄 unicorn','🥁 drum','🐰 bunny']
+ $('#toys').replaceChildren()
+ colors.forEach((c,i)=>{
+ let btn=document.createElement('button'),[icon,name]=pool.splice(Math.floor(rand()*pool.length),1)[0].split(' ')
+ btn.className='gift';btn.style.setProperty('--delay',(-i*.42)+'s')
+ btn.ariaLabel='Open gift '+(i+1);btn.innerHTML=box(c)
+ btn.onclick=()=>{
+ if(btn.classList.contains('open')){play([523+i*65]);cheer(btn,7);return}
+ btn.classList.add('open');btn.ariaLabel=name
+ btn.innerHTML='<svg viewBox="0 0 180 180"><text x="90" y="142" text-anchor="middle" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif" font-size="124">'+icon+'</text></svg>'
+ $('#stars').children[count++].classList.add('on')
+ $('#stars').ariaLabel=count+' of 5 gifts opened'
+ cheer(btn,14)
+ let note=[523,587,659,784,880][count-1]
+ play(count===5?[523,659,784,1047,784,1047]:[note,note*1.5])
+ if(count===5){cheer($('#santa'),60);$('#again').hidden=false}
+ }
+ $('#toys').append(btn)
+ })
+}
+$('#again').onclick=()=>{play([659,523]);reset()}
+reset()
+</script></body></html>
+
+
